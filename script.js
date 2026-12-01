@@ -1,7 +1,7 @@
 (() => {
   const portrait = document.querySelector('#portraitFlip');
   const flip = (e) => {
-    if (e && e.target.closest && e.target.closest('a')) return;
+    if (e && e.target.closest && e.target.closest('a, button')) return;
     const flipped = portrait.classList.toggle('is-flipped');
     portrait.setAttribute('aria-pressed', String(flipped));
     portrait.setAttribute('aria-label', flipped ? 'Return to profile photo' : 'Flip profile photo');
