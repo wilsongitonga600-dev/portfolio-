@@ -36,65 +36,53 @@
   // Generate downloadable CV and developer/IT resume PDFs in the browser.
   const documentButtons = document.querySelectorAll('[data-download-pdf]');
   const buildDocumentPdf = (kind) => {
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      alert('The PDF generator could not load. Please check your internet connection and try again.');
-      return;
-    }
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-    const pageWidth = doc.internal.pageSize.getWidth();
-    const pageHeight = doc.internal.pageSize.getHeight();
-    const margin = 18;
-    const textWidth = pageWidth - margin * 2;
-    let y = 18;
     const isCv = kind === 'cv';
     const title = isCv ? 'CURRICULUM VITAE' : 'DEVELOPER & IT RESUME';
-    const accent = [112, 45, 70];
+    const margin = 52, pageWidth = 595.28, pageHeight = 841.89;
+    const pages = [];
+    let page = [], y = 690;
 
-    doc.setFillColor(35, 35, 39);
-    doc.rect(0, 0, pageWidth, 43, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(21);
-    doc.text('WILSON GITONGA', margin, 19);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(10);
-    doc.setTextColor(224, 216, 220);
-    doc.text(title, margin, 27);
-    doc.setFontSize(8.5);
-    doc.text('Kasarani, Nairobi, Kenya  |  0746 977 600  |  wilsongitonga600@gmail.com', margin, 35);
-    y = 53;
-
-    const ensureSpace = (height) => {
-      if (y + height > pageHeight - 17) {
-        doc.addPage();
-        y = 20;
-      }
+    const clean = (value) => String(value)
+      .replace(/[–—]/g, '-').replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"').replace(/•/g, '-')
+      .replace(/[^\x20-\x7E]/g, '');
+    const esc = (value) => clean(value).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    const addPage = () => { if (page.length) pages.push(page); page = []; y = 780; };
+    const text = (value, x, top, size, font, color) => {
+      page.push(color + ' rg BT /' + font + ' ' + size + ' Tf 1 0 0 1 ' + x + ' ' + top + ' Tm (' + esc(value) + ') Tj ET');
     };
-    const section = (heading, entries) => {
-      ensureSpace(13);
-      doc.setTextColor(...accent);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.5);
-      doc.text(heading.toUpperCase(), margin, y);
-      y += 2.5;
-      doc.setDrawColor(218, 207, 211);
-      doc.setLineWidth(0.35);
-      doc.line(margin, y, pageWidth - margin, y);
-      y += 6;
-      entries.forEach((entry) => {
-        const item = typeof entry === 'string' ? { text: entry } : entry;
-        doc.setFont('helvetica', item.bold ? 'bold' : 'normal');
-        doc.setFontSize(item.small ? 8.5 : 9);
-        doc.setTextColor(48, 49, 53);
-        const prefix = item.bullet ? '- ' : '';
-        const lines = doc.splitTextToSize(prefix + item.text, textWidth - (item.bullet ? 2 : 0));
-        const lineHeight = item.small ? 4 : 4.3;
-        ensureSpace(lines.length * lineHeight + 2);
-        doc.text(lines, margin + (item.bullet ? 1 : 0), y);
-        y += lines.length * lineHeight + 2;
+    const wrap = (value, maxChars) => {
+      const words = clean(value).split(/\s+/), lines = [];
+      let line = '';
+      words.forEach(word => {
+        const next = line ? line + ' ' + word : word;
+        if (next.length > maxChars && line) { lines.push(line); line = word; }
+        else line = next;
       });
-      y += 2;
+      if (line) lines.push(line);
+      return lines;
+    };
+    page.push('0.14 0.14 0.16 rg 0 716 595.28 125 re f');
+    text('WILSON GITONGA', margin, 800, 21, 'F2', '1 1 1');
+    text(title, margin, 773, 10, 'F1', '0.88 0.85 0.86');
+    text('Nairobi, Kenya  |  0746 977 600  |  wilsongitonga600@gmail.com', margin, 750, 8, 'F1', '0.88 0.85 0.86');
+
+    const ensureSpace = (height) => { if (y - height < 55) addPage(); };
+    const section = (heading, entries) => {
+      ensureSpace(35); y -= 4;
+      text(heading.toUpperCase(), margin, y, 10, 'F2', '0.44 0.18 0.27');
+      y -= 7;
+      page.push('0.85 0.81 0.83 RG 0.7 w ' + margin + ' ' + y + ' m ' + (pageWidth - margin) + ' ' + y + ' l S');
+      y -= 17;
+      entries.forEach(entry => {
+        const item = typeof entry === 'string' ? {text:entry} : entry;
+        const lines = wrap((item.bullet ? '- ' : '') + item.text, 94);
+        const fontSize = item.small ? 8 : 8.6, lineGap = item.small ? 11 : 12;
+        ensureSpace(lines.length * lineGap + 5);
+        lines.forEach(line => { text(line, margin + (item.bullet ? 4 : 0), y, fontSize, item.bold ? 'F2' : 'F1', '0.19 0.19 0.21'); y -= lineGap; });
+        y -= 3;
+      });
+      y -= 5;
     };
 
     section(isCv ? 'Professional Profile' : 'Professional Summary', [
@@ -103,51 +91,70 @@
       'Built a shift reconciliation website while working for six months as a Shell petrol station pump attendant. Seeking junior opportunities in web/software development and IT support or Linux administration.'
     ]);
     section('Technical Skills', [
-      { text: 'Web development: HTML, CSS, JavaScript, PHP, Node.js and Express.js', bullet: true },
-      { text: 'Databases: PostgreSQL, SQLite, SQL and Supabase', bullet: true },
-      { text: 'Systems and infrastructure: Linux/Ubuntu, VPS administration, Nginx, reverse proxy and application hosting', bullet: true },
-      { text: 'Development workflow: Git and GitHub', bullet: true }
+      {text:'Web development: HTML, CSS, JavaScript, PHP, Node.js and Express.js',bullet:true},
+      {text:'Databases: PostgreSQL, SQLite, SQL and Supabase',bullet:true},
+      {text:'Systems and infrastructure: Linux/Ubuntu, VPS administration, Nginx, reverse proxy and application hosting',bullet:true},
+      {text:'Development workflow: Git and GitHub',bullet:true}
     ]);
     section('Selected Projects', [
-      { text: 'Shift Reconciliation Website - Created while working at Shell to support shift reconciliation. Portfolio-listed technologies: JavaScript, Supabase and SQL.', bullet: true },
-      { text: 'NOOK VPS MONITORING DASHBOARD - Building a lightweight self-hosted dashboard for VPS monitoring and website logs using Node.js, Linux/Ubuntu and Nginx.', bullet: true },
-      { text: 'Dante Auto Spares - Web application hosted on a Linux VPS, with Nginx configured as a reverse proxy to the Node.js application.', bullet: true },
-      { text: 'Personal Developer Portfolio - Designed and built a responsive portfolio using HTML, CSS and JavaScript.', bullet: true }
+      {text:'Shift Reconciliation Website - Created while working at Shell to support shift reconciliation. Portfolio-listed technologies: JavaScript, Supabase and SQL.',bullet:true},
+      {text:'NOOK VPS MONITORING DASHBOARD - Building a lightweight self-hosted dashboard for VPS monitoring and website logs using Node.js, Linux/Ubuntu and Nginx.',bullet:true},
+      {text:'Dante Auto Spares - Web application hosted on a Linux VPS, with Nginx configured as a reverse proxy to the Node.js application.',bullet:true},
+      {text:'Personal Developer Portfolio - Designed and built a responsive portfolio using HTML, CSS and JavaScript.',bullet:true}
     ]);
     section('Work Experience', [
-      { text: 'Petrol Station Pump Attendant - Shell (6 months). Served customers, handled pump operations and shift duties, and created a shift reconciliation website during the role.', bullet: true },
-      { text: 'Construction Site Worker - Practical site work in a team environment.', bullet: true },
-      { text: 'Nature Conservancy Worker - Field-based conservation work.', bullet: true }
+      {text:'Petrol Station Pump Attendant - Shell (6 months). Served customers, handled pump operations and shift duties, and created a shift reconciliation website during the role.',bullet:true},
+      {text:'Construction Site Worker - Practical site work in a team environment.',bullet:true},
+      {text:'Nature Conservancy Worker - Field-based conservation work.',bullet:true}
     ]);
     section('Education', [
-      { text: 'Undergraduate studies in Computer Science - Machakos University (ongoing).', bullet: true },
-      { text: 'Kenya Certificate of Secondary Education (KCSE) - Mweiga High School, 2019.', bullet: true }
+      {text:'Undergraduate studies in Computer Science - Machakos University (ongoing).',bullet:true},
+      {text:'Kenya Certificate of Secondary Education (KCSE) - Mweiga High School, 2019.',bullet:true}
     ]);
     section(isCv ? 'Core Competencies' : 'Strengths', [
-      { text: 'Customer service, communication, teamwork, honesty, cash handling, working under pressure, adaptability and willingness to learn.', bullet: true },
-      { text: 'Interested in practical technology, computers, electronics and design.', bullet: true }
+      {text:'Customer service, communication, teamwork, honesty, cash handling, working under pressure, adaptability and willingness to learn.',bullet:true},
+      {text:'Interested in practical technology, computers, electronics and design.',bullet:true}
     ]);
-    section('Languages', [
-      'English - Fluent',
-      'Swahili - Fluent'
-    ]);
+    section('Languages', ['English - Fluent','Swahili - Fluent']);
     section('Online Portfolio', [
       'Portfolio: https://wilsongitonga600-dev.github.io/portfolio-/',
       'GitHub: https://github.com/wilsongitonga600-dev'
     ]);
+    if (page.length) pages.push(page);
 
-    const pageCount = doc.internal.getNumberOfPages();
-    for (let page = 1; page <= pageCount; page += 1) {
-      doc.setPage(page);
-      doc.setDrawColor(224, 218, 220);
-      doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(115, 111, 115);
-      doc.text('WILSON GITONGA  |  ' + (isCv ? 'CV' : 'DEVELOPER & IT RESUME'), margin, pageHeight - 7);
-      doc.text('Page ' + page + ' of ' + pageCount, pageWidth - margin, pageHeight - 7, { align: 'right' });
-    }
-    doc.save(isCv ? 'Wilson_Gitonga_CV.pdf' : 'Wilson_Gitonga_Developer_IT_Resume.pdf');
+    const objects = [];
+    const addObject = (body) => { objects.push(body); return objects.length; };
+    const catalogId = addObject('');
+    const pagesId = addObject('');
+    const regularId = addObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    const boldId = addObject('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    const pageIds = [];
+    pages.forEach((commands, index) => {
+      const footer = [
+        '0.88 0.85 0.86 RG 0.5 w ' + margin + ' 38 m ' + (pageWidth-margin) + ' 38 l S',
+        '0.45 0.44 0.45 rg BT /F1 7 Tf 1 0 0 1 ' + margin + ' 24 Tm (WILSON GITONGA  |  ' + (isCv?'CV':'DEVELOPER & IT RESUME') + ') Tj ET',
+        '0.45 0.44 0.45 rg BT /F1 7 Tf 1 0 0 1 ' + (pageWidth-margin-55) + ' 24 Tm (Page ' + (index+1) + ' of ' + pages.length + ') Tj ET'
+      ].join('\n');
+      const stream = commands.concat([footer]).join('\n');
+      const streamId = addObject('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
+      const pageId = addObject('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] /Resources << /Font << /F1 ' + regularId + ' 0 R /F2 ' + boldId + ' 0 R >> >> /Contents ' + streamId + ' 0 R >>');
+      pageIds.push(pageId);
+    });
+    objects[catalogId-1] = '<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>';
+    objects[pagesId-1] = '<< /Type /Pages /Kids [' + pageIds.map(id => id + ' 0 R').join(' ') + '] /Count ' + pageIds.length + ' >>';
+    let pdf = '%PDF-1.4\n', offsets = [0];
+    objects.forEach((body,index) => { offsets.push(pdf.length); pdf += (index+1) + ' 0 obj\n' + body + '\nendobj\n'; });
+    const xref = pdf.length;
+    pdf += 'xref\n0 ' + (objects.length+1) + '\n0000000000 65535 f \n';
+    offsets.slice(1).forEach(offset => { pdf += String(offset).padStart(10,'0') + ' 00000 n \n'; });
+    pdf += 'trailer\n<< /Size ' + (objects.length+1) + ' /Root ' + catalogId + ' 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    const blob = new Blob([pdf], {type:'application/pdf'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = isCv ? 'Wilson_Gitonga_CV.pdf' : 'Wilson_Gitonga_Developer_IT_Resume.pdf';
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
   documentButtons.forEach((button) => {
