@@ -143,3 +143,10 @@ nav{display:flex;align-items:center}
 .document-download span{color:#e3bd78;font-size:1rem}
 .document-download:hover,.document-download:focus-visible{background:rgba(217,173,86,.25);border-color:#d9ad56;transform:translateY(-1px);outline:none}
 @media(max-width:380px){.document-downloads{gap:6px}.document-download{padding:9px 5px;font-size:.57rem}}
+
+
+/* Fix profile portrait image layering and crop on mobile. */
+.portrait-front:before,.portrait-front:after{display:none!important;content:none!important}
+.portrait-front{position:absolute;inset:0;overflow:hidden}
+.profile-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 30%!important;display:block!important;z-index:0}
+.portrait-caption-front{position:absolute;right:0;bottom:0;left:0;z-index:2}
