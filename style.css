@@ -135,3 +135,11 @@ nav{display:flex;align-items:center}
 :root[data-theme="cream"] .site-header{border-bottom-color:#b9ae98}
 /* keep the whole header inside narrow phone screens */
 @media (max-width:620px){.site-header{gap:8px}nav{gap:10px;min-width:0}.theme-toggle{flex:none}}
+
+
+/* CV and resume downloads on the reverse of the profile flip card */
+.document-downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(8px,2%,14px)}
+.document-download{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:10px 8px;border:1px solid rgba(217,173,86,.5);border-radius:8px;background:rgba(217,173,86,.13);color:#f3e8d8;font:600 clamp(.58rem,1.9vw,.78rem) Manrope,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.document-download span{color:#e3bd78;font-size:1rem}
+.document-download:hover,.document-download:focus-visible{background:rgba(217,173,86,.25);border-color:#d9ad56;transform:translateY(-1px);outline:none}
+@media(max-width:380px){.document-downloads{gap:6px}.document-download{padding:9px 5px;font-size:.57rem}}
