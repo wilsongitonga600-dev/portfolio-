@@ -2,7 +2,7 @@
 
 A personal portfolio showcasing my web development work, practical software projects, and growing experience across frontend development, backend applications, databases, Linux, and VPS operations.
 
-**Portfolio:** [View the portfolio on GitHub Pages](https://wilsongitonga600-dev.github.io/portfolio-/)
+**Portfolio:** [Visit wilsongitonga.cloud](https://wilsongitonga.cloud)
 
 ## About
 
@@ -37,6 +37,14 @@ An electronics storefront focused on product discovery and a clear shopping expe
 - Technologies: HTML, CSS, JavaScript
 - [Visit the storefront](https://wilsongitonga600-dev.github.io/NOOK-BRAND/nook-electronics-Store/)
 
+### Portfolio Analytics
+A self-hosted, first-party analytics platform built for my portfolio. It includes a private analytics dashboard and a backend that processes website activity and presents useful traffic insights.
+
+- Technologies: Node.js, Express.js, SQLite, Nginx, Linux
+- Features: page-view and project-interaction tracking, traffic summaries, referral information, browser and device insights, administrator authentication, and session management.
+- Focus: privacy-conscious visitor measurement, pseudonymous visitor identification, and controlled data retention.
+- Deployment: hosted on my VPS and integrated with [wilsongitonga.cloud](https://wilsongitonga.cloud).
+
 ## Technology stack
 
 | Area | Technologies |
@@ -51,6 +59,8 @@ An electronics storefront focused on product discovery and a clear shopping expe
 ## Infrastructure and DevOps
 
 I have practical experience working with a VPS environment, including deploying applications, managing Linux services, configuring server environments, and monitoring running services. I use these skills to understand how applications operate beyond the development stage.
+
+Building Portfolio Analytics extended this experience into operating a separate Node.js application, integrating first-party tracking with a live website, and managing application data with SQLite.
 
 ## Connect
 
