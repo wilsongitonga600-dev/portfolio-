@@ -169,4 +169,25 @@
     }), {threshold: .12, rootMargin: '0px 0px -30px 0px'});
     items.forEach(item => observer.observe(item));
   } else items.forEach(item => item.classList.add('is-visible'));
+  // Make each project card open its live project when the card background is clicked.
+  // Links and buttons inside the card retain their own behaviour (including GitHub links).
+  document.querySelectorAll('.project-card').forEach((card) => {
+    const liveLink = card.querySelector('.project-links a[href]');
+    if (!liveLink) return;
+
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', 'Open project: ' + card.querySelector('.project-title-row h3')?.textContent.trim());
+
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a, button')) return;
+      window.location.assign(liveLink.href);
+    });
+
+    card.addEventListener('keydown', (event) => {
+      if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      window.location.assign(liveLink.href);
+    });
+  });
+
 })();
