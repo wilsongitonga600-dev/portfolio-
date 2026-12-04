@@ -176,6 +176,7 @@
     if (!liveLink) return;
 
     card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'link');
     card.setAttribute('aria-label', 'Open project: ' + card.querySelector('.project-title-row h3')?.textContent.trim());
 
     card.addEventListener('click', (event) => {
