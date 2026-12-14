@@ -261,3 +261,31 @@ nav{display:flex;align-items:center}
 :root[data-theme="white"] .hero-document-downloads .document-download:hover,:root[data-theme="white"] .hero-document-downloads .document-download:focus-visible{background:#3a424c;border-color:#3a424c}
 @media(max-width:620px){.hero-document-downloads{width:100%;max-width:100%;gap:9px}.hero-document-downloads .document-download{min-width:0;padding:10px 9px;gap:7px;font-size:.68rem}}
 @media(max-width:380px){.hero-document-downloads{grid-template-columns:1fr}.hero-document-downloads .document-download{width:100%;justify-content:flex-start}}
+
+
+/* Dark theme: high-contrast document download buttons. */
+:root:not([data-theme="white"]) .hero-document-downloads .document-download{
+  background:#fff;
+  border:1px solid #fff;
+  color:#171a1e;
+  box-shadow:0 5px 16px rgba(0,0,0,.2);
+}
+:root:not([data-theme="white"]) .hero-document-downloads .document-download svg{
+  color:#263746;
+}
+:root:not([data-theme="white"]) .hero-document-downloads .document-download .document-action{
+  color:#171a1e;
+  border-color:#cbd2d9;
+  background:#f5f7f9;
+}
+:root:not([data-theme="white"]) .hero-document-downloads .document-download:hover,
+:root:not([data-theme="white"]) .hero-document-downloads .document-download:focus-visible{
+  background:#f1f4f7;
+  border-color:#d7e0e8;
+  color:#111418;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+:root:not([data-theme="white"]) .hero-document-downloads .document-download:hover svg,
+:root:not([data-theme="white"]) .hero-document-downloads .document-download:focus-visible svg{
+  color:#172b3b;
+}
