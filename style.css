@@ -156,3 +156,68 @@ nav{display:flex;align-items:center}
 
 /* NOOK-BRAND project preview */
 .visual-nook{background:radial-gradient(ellipse at 50% 45%,#4b2832 0%,#2a1a22 48%,#17181d 100%)}.nook-scene{position:absolute;inset:35px 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(230,177,194,.12),transparent 58%)}.nook-scene:before,.nook-scene:after{content:"";position:absolute;width:220px;height:90px;border:1px solid rgba(231,184,201,.2);border-radius:50%;transform:rotate(-24deg)}.nook-scene:after{width:190px;height:120px;transform:rotate(32deg);border-color:rgba(216,196,255,.17)}.nook-emblem{position:relative;z-index:1;width:92px;height:92px;display:grid;place-items:center;color:#e7b8c9;filter:drop-shadow(0 0 12px rgba(231,184,201,.28))}.nook-emblem svg{width:100%;height:100%}.nook-scene-word{position:relative;z-index:1;margin-top:4px;color:#f0dce3;font:800 1.15rem Manrope,system-ui,sans-serif;letter-spacing:.28em;padding-left:.28em}.nook-scene-caption{position:absolute;bottom:15px;left:18px;color:rgba(231,184,201,.68);font:.46rem "DM Mono",monospace;letter-spacing:.16em}.nook-scene-line{position:absolute;right:18px;bottom:18px;width:42px;height:1px;background:linear-gradient(90deg,transparent,#e7b8c9)}
+
+
+/* Hero document downloads: integrated with both portfolio themes. */
+.hero-document-downloads{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
+  max-width:420px;
+}
+.document-download{
+  flex:1 1 150px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:48px;
+  padding:10px 13px;
+  border:1px solid rgba(155,191,228,.28);
+  border-radius:7px;
+  background:linear-gradient(135deg,rgba(155,191,228,.10),rgba(217,173,86,.07));
+  color:var(--text);
+  font:600 .76rem Manrope,system-ui,sans-serif;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.document-download svg{width:17px;height:17px;flex:none;color:var(--blue)}
+.document-download .document-label{white-space:nowrap}
+.document-download .document-action{
+  margin-left:auto;
+  padding:3px 6px;
+  border:1px solid rgba(217,173,86,.28);
+  border-radius:4px;
+  color:#d9ad56;
+  font:.52rem 'DM Mono',monospace;
+  letter-spacing:.08em;
+}
+.document-download:hover,.document-download:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(155,191,228,.7);
+  background:linear-gradient(135deg,rgba(155,191,228,.17),rgba(217,173,86,.12));
+  box-shadow:0 8px 22px rgba(0,0,0,.12);
+  outline:none;
+}
+:root[data-theme="cream"] .document-download{
+  border-color:#c9b991;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(229,216,190,.55));
+  color:#292923;
+}
+:root[data-theme="cream"] .document-download svg{color:#416f8e}
+:root[data-theme="cream"] .document-download .document-action{
+  color:#856126;
+  border-color:#d4c29e;
+  background:rgba(255,255,255,.42);
+}
+:root[data-theme="cream"] .document-download:hover,
+:root[data-theme="cream"] .document-download:focus-visible{
+  border-color:#9b793e;
+  background:linear-gradient(135deg,#fff,#eee3cd);
+  box-shadow:0 8px 22px rgba(78,61,34,.10);
+}
+@media(max-width:620px){
+  .hero-document-downloads{gap:9px;margin-top:20px;max-width:100%}
+  .document-download{flex:1 1 135px;min-height:46px;padding:9px 10px;gap:8px;font-size:.7rem}
+}
