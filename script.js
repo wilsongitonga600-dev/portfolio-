@@ -18,8 +18,8 @@
   const updateThemeButton = () => {
     if (!themeToggle) return;
     const cream = document.documentElement.dataset.theme === 'cream';
-    themeToggle.setAttribute('aria-label', cream ? 'Switch to dark theme' : 'Switch to cream light theme');
-    themeToggle.querySelector('.theme-label').textContent = cream ? 'Dark' : 'Cream';
+    themeToggle.setAttribute('aria-label', cream ? 'Switch to dark theme' : 'Switch to white light theme');
+    themeToggle.querySelector('.theme-label').textContent = cream ? 'Dark' : 'White';
     themeToggle.querySelector('.theme-icon').textContent = cream ? '◐' : '☼';
   };
   if (themeToggle) {
