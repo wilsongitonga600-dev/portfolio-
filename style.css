@@ -289,3 +289,12 @@ nav{display:flex;align-items:center}
 :root:not([data-theme="white"]) .hero-document-downloads .document-download:focus-visible svg{
   color:#172b3b;
 }
+
+
+/* Explicitly override the inherited gold span color on dark-theme document labels. */
+:root:not([data-theme="white"]) .hero-document-downloads .document-download .document-label {
+  color: #171a1e !important;
+}
+:root:not([data-theme="white"]) .hero-document-downloads .document-download .document-action {
+  color: #171a1e !important;
+}
