@@ -14,21 +14,21 @@
   }
   const themeToggle = document.querySelector('#themeToggle');
   const savedTheme = localStorage.getItem('nook-portfolio-theme');
-  if (savedTheme === 'cream') document.documentElement.dataset.theme = 'cream';
+  if (savedTheme === 'white') document.documentElement.dataset.theme = 'white';
   const updateThemeButton = () => {
     if (!themeToggle) return;
-    const cream = document.documentElement.dataset.theme === 'cream';
-    themeToggle.setAttribute('aria-label', cream ? 'Switch to dark theme' : 'Switch to cream light theme');
-    themeToggle.querySelector('.theme-label').textContent = cream ? 'Dark' : 'Cream';
-    themeToggle.querySelector('.theme-icon').textContent = cream ? '◐' : '☼';
+    const white = document.documentElement.dataset.theme === 'white';
+    themeToggle.setAttribute('aria-label', white ? 'Switch to dark theme' : 'Switch to white theme');
+    themeToggle.querySelector('.theme-label').textContent = white ? 'Dark' : 'White';
+    themeToggle.querySelector('.theme-icon').textContent = white ? '◐' : '☼';
   };
   if (themeToggle) {
     updateThemeButton();
     themeToggle.addEventListener('click', () => {
-      const cream = document.documentElement.dataset.theme !== 'cream';
-      if (cream) document.documentElement.dataset.theme = 'cream';
+      const white = document.documentElement.dataset.theme !== 'white';
+      if (white) document.documentElement.dataset.theme = 'white';
       else delete document.documentElement.dataset.theme;
-      localStorage.setItem('nook-portfolio-theme', cream ? 'cream' : 'dark');
+      localStorage.setItem('nook-portfolio-theme', white ? 'white' : 'dark');
       updateThemeButton();
     });
   }
