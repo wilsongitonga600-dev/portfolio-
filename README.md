@@ -6,9 +6,32 @@ A personal portfolio showcasing my web development work, practical software proj
 
 ## About
 
-I'm a self-directed developer from Kenya who learns by building and improving practical software. I enjoy turning real-world problems into useful applications, from productivity tools and operational software to interactive web experiences.
+I'm a **Full-Stack Web Developer and Computer Science student** with practical, hands-on experience building and operating web applications. I enjoy turning real-world problems into useful software and learning through the process of designing, developing, deploying, and maintaining working systems.
 
-My work spans frontend interfaces, backend application logic, relational data, and the day-to-day operation of applications on Linux-based VPS environments.
+My experience covers frontend development, backend application logic, relational database management, and Linux server administration. I work across the application lifecycle — from building responsive user interfaces and backend routes to structuring application data, deploying services to a VPS, and keeping those services running.
+
+## Practical experience
+
+### Web development
+- Building responsive, interactive web interfaces with HTML, CSS, and JavaScript.
+- Developing backend applications and HTTP routes with Node.js and Express.js, as well as Python and Flask.
+- Connecting frontend applications to backend services and databases.
+- Building practical projects including operational tools, productivity applications, e-commerce storefronts, and interactive browser experiences.
+
+### Database management
+- Working with relational databases and SQL to structure, query, and maintain application data.
+- Using PostgreSQL and Supabase for hosted application data and database-backed features.
+- Using SQLite for lightweight, locally managed application data and analytics.
+- Working with application data, authentication, and persistence as part of full-stack projects.
+
+### Linux and server management
+- Managing a Linux-based VPS and working with services in a production-like environment.
+- Deploying web applications and configuring application runtimes and server environments.
+- Configuring Nginx as a web server and reverse proxy.
+- Managing application services, checking logs, monitoring service health, and troubleshooting deployment issues.
+- Connecting domains and subdomains to hosted applications and maintaining the infrastructure behind live projects.
+
+This experience is practical and project-driven, developed through building, deploying, maintaining, and improving my own applications and services.
 
 ## Featured projects
 
